@@ -1,0 +1,9 @@
+packages:
+  - "."
+
+hoist: false
+
+allowBuilds:
+  esbuild: true
+
+confirmModulesPurge: false

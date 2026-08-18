@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "ecdict": {
+      "repository": "skywind3000/ECDICT",
+      "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "ecdict.csv",
+          "gitBlobSha": "c4ade63ea08cf39d9c3475e96929036d64d94c94"
+        },
+        {
+          "path": "lemma.en.txt",
+          "gitBlobSha": "34eabb9f48c5867a91c01c33b206120e275f0418"
+        },
+        {
+          "path": "wordroot.txt",
+          "gitBlobSha": "ff10bd2dfc83cf5f0d9527662291307c796b5fc7"
+        }
+      ]
+    },
+    "openEnglishWordNet": {
+      "repository": "globalwordnet/english-wordnet",
+      "commit": "052c624be93e8040f6b102f3e799209540605856",
+      "lexicon": "oewn:2024",
+      "license": "CC BY 4.0 and WordNet License"
+    },
+    "openEtymology": {
+      "repository": "openetymology/OpenEtymology",
+      "commit": "7d89f3697abf26e305fe2627f181b692c2c10b28",
+      "license": "CC BY-SA 4.0",
+      "files": [
+        {"path": "CET4/CET4.epub", "gitBlobSha": "6ea045b30ba043ee31c79626bab78a95b4294b32"},
+        {"path": "CET6/CET6.epub", "gitBlobSha": "c67458b5dd28c854b9dae4c4e4a4bdb497a1708b"},
+        {"path": "TEM8/TEM8.epub", "gitBlobSha": "59c2ed6b86e146b1025a7324d7b69fd26398998f"},
+        {"path": "TOEFL/TOEFL.epub", "gitBlobSha": "206d7deda9235de2547acf1e332e3efac89b2f2f"},
+        {"path": "GRE8000/GRE8000.epub", "gitBlobSha": "3650a6b4692be263b32bd3009011be52f2776c0a"}
+      ]
+    }
+  }
+}

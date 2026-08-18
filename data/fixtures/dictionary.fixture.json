@@ -1,0 +1,617 @@
+{
+  "sources": [
+    {
+      "id": "ecdict",
+      "name": "ECDICT",
+      "url": "https://github.com/skywind3000/ECDICT",
+      "license": "MIT"
+    },
+    {
+      "id": "oewn",
+      "name": "Open English WordNet",
+      "url": "https://github.com/globalwordnet/english-wordnet",
+      "license": "CC BY 4.0 and WordNet License"
+    },
+    {
+      "id": "openetymology",
+      "name": "OpenEtymology public wordbooks",
+      "url": "https://github.com/openetymology/OpenEtymology",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "project-curated",
+      "name": "Codex Translator curated fixture",
+      "url": "https://github.com/",
+      "license": "CC0-1.0"
+    }
+  ],
+  "words": [
+    {
+      "word": "hello",
+      "lemma": "hello",
+      "phonetic": "həˈləʊ",
+      "translation": "int. 你好；喂\nn. 问候",
+      "meanings": [
+        {
+          "partOfSpeech": "interjection",
+          "definitionEn": "Used as a greeting or to begin a conversation.",
+          "definitionZh": "用于问候或开始交谈。"
+        },
+        {
+          "partOfSpeech": "noun",
+          "definitionEn": "An utterance of hello; a greeting.",
+          "definitionZh": "一声“你好”；问候。"
+        }
+      ],
+      "forms": [],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "greeting",
+          "partOfSpeech": "interjection",
+          "synonyms": ["hi", "welcome"],
+          "antonyms": [],
+          "derived": []
+        }
+      ],
+      "examples": [
+        {
+          "en": "Hello, it's nice to meet you.",
+          "zh": "你好，很高兴认识你。",
+          "sourceId": "project-curated"
+        },
+        {
+          "en": "She said hello to her new neighbor.",
+          "zh": "她向新邻居打了招呼。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 1890,
+        "contemporary": 1585,
+        "collins": 5,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["你好", "喂", "问候"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "good",
+      "lemma": "good",
+      "phonetic": "ɡʊd",
+      "translation": "adj. 好的；优秀的；有益的\nn. 好处；善行",
+      "meanings": [
+        {
+          "partOfSpeech": "adjective",
+          "definitionEn": "Of a high standard or quality.",
+          "definitionZh": "具有较高标准或质量的；好的。"
+        },
+        {
+          "partOfSpeech": "noun",
+          "definitionEn": "That which is beneficial or morally right.",
+          "definitionZh": "有益或道德上正确的事物。"
+        }
+      ],
+      "forms": [
+        {"label": "比较级", "value": "better"},
+        {"label": "最高级", "value": "best"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "high quality",
+          "partOfSpeech": "adjective",
+          "synonyms": ["excellent", "fine", "great"],
+          "antonyms": ["bad", "poor"],
+          "derived": ["goodness"]
+        },
+        {
+          "sense": "morally right",
+          "partOfSpeech": "adjective",
+          "synonyms": ["virtuous", "upright"],
+          "antonyms": ["evil"],
+          "derived": []
+        }
+      ],
+      "examples": [
+        {
+          "en": "This is a good place for a quiet lunch.",
+          "zh": "这是一个安静吃午饭的好地方。",
+          "sourceId": "project-curated"
+        },
+        {
+          "en": "A good night's sleep can improve your mood.",
+          "zh": "睡个好觉可以改善心情。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 135,
+        "contemporary": 110,
+        "collins": 5,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["好", "好的", "优秀", "有益", "好处"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "bad",
+      "lemma": "bad",
+      "phonetic": "bæd",
+      "translation": "adj. 坏的；糟糕的；有害的",
+      "meanings": [
+        {
+          "partOfSpeech": "adjective",
+          "definitionEn": "Of poor quality or an unwelcome character.",
+          "definitionZh": "质量差的；令人不快的。"
+        }
+      ],
+      "forms": [
+        {"label": "比较级", "value": "worse"},
+        {"label": "最高级", "value": "worst"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "poor quality",
+          "partOfSpeech": "adjective",
+          "synonyms": ["poor", "awful"],
+          "antonyms": ["good", "excellent"],
+          "derived": ["badly", "badness"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "The weather was bad, so we stayed home.",
+          "zh": "天气很糟，所以我们待在家里。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 603,
+        "contemporary": 380,
+        "collins": 5,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["坏", "糟糕", "有害"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "go",
+      "lemma": "go",
+      "phonetic": "ɡəʊ",
+      "translation": "v. 去；走；进行\nn. 尝试；轮次",
+      "meanings": [
+        {
+          "partOfSpeech": "verb",
+          "definitionEn": "Move or travel from one place to another.",
+          "definitionZh": "从一个地方移动或前往另一个地方。"
+        }
+      ],
+      "forms": [
+        {"label": "过去式", "value": "went"},
+        {"label": "过去分词", "value": "gone"},
+        {"label": "现在分词", "value": "going"},
+        {"label": "第三人称单数", "value": "goes"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "move or travel",
+          "partOfSpeech": "verb",
+          "synonyms": ["move", "travel", "leave"],
+          "antonyms": ["stay", "remain"],
+          "derived": ["going"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "I go to work by bus every day.",
+          "zh": "我每天乘公交车去上班。",
+          "sourceId": "project-curated"
+        },
+        {
+          "en": "We went to the market after breakfast.",
+          "zh": "早饭后我们去了市场。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 98,
+        "contemporary": 72,
+        "collins": 5,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["去", "走", "进行", "尝试"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "run",
+      "lemma": "run",
+      "phonetic": "rʌn",
+      "translation": "v. 跑；运行；经营\nn. 跑步；一段行程",
+      "meanings": [
+        {
+          "partOfSpeech": "verb",
+          "definitionEn": "Move at a speed faster than a walk.",
+          "definitionZh": "以快于步行的速度移动；跑。"
+        },
+        {
+          "partOfSpeech": "verb",
+          "definitionEn": "Manage or operate a business or system.",
+          "definitionZh": "管理或运营企业、系统。"
+        }
+      ],
+      "forms": [
+        {"label": "过去式", "value": "ran"},
+        {"label": "过去分词", "value": "run"},
+        {"label": "现在分词", "value": "running"},
+        {"label": "第三人称单数", "value": "runs"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "move quickly on foot",
+          "partOfSpeech": "verb",
+          "synonyms": ["jog", "sprint", "race"],
+          "antonyms": ["walk"],
+          "derived": ["runner", "running"]
+        },
+        {
+          "sense": "manage or operate",
+          "partOfSpeech": "verb",
+          "synonyms": ["manage", "operate"],
+          "antonyms": [],
+          "derived": ["operator"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "She runs in the park before breakfast.",
+          "zh": "她早饭前在公园跑步。",
+          "sourceId": "project-curated"
+        },
+        {
+          "en": "They run a small coffee shop near the station.",
+          "zh": "他们在车站附近经营一家小咖啡店。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 355,
+        "contemporary": 270,
+        "collins": 5,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["跑", "运行", "经营", "跑步"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "happy",
+      "lemma": "happy",
+      "phonetic": "ˈhæpi",
+      "translation": "adj. 快乐的；幸福的；满意的",
+      "meanings": [
+        {
+          "partOfSpeech": "adjective",
+          "definitionEn": "Feeling or showing pleasure or contentment.",
+          "definitionZh": "感到或表现出快乐、满足。"
+        }
+      ],
+      "forms": [
+        {"label": "比较级", "value": "happier"},
+        {"label": "最高级", "value": "happiest"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "feeling pleasure",
+          "partOfSpeech": "adjective",
+          "synonyms": ["glad", "pleased", "joyful"],
+          "antonyms": ["unhappy", "sad"],
+          "derived": ["happily", "happiness"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "I'm happy to help you.",
+          "zh": "我很乐意帮助你。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 998,
+        "contemporary": 720,
+        "collins": 4,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["快乐", "幸福", "满意"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "unhappy",
+      "lemma": "unhappy",
+      "phonetic": "ʌnˈhæpi",
+      "translation": "adj. 不快乐的；不幸福的；不满意的",
+      "meanings": [
+        {
+          "partOfSpeech": "adjective",
+          "definitionEn": "Not happy; sad or dissatisfied.",
+          "definitionZh": "不快乐的；悲伤或不满意的。"
+        }
+      ],
+      "forms": [
+        {"label": "比较级", "value": "unhappier"},
+        {"label": "最高级", "value": "unhappiest"}
+      ],
+      "roots": [
+        {
+          "morpheme": "un-",
+          "rootType": "prefix",
+          "meaning": "not; the opposite of",
+          "origin": "Old English"
+        },
+        {
+          "morpheme": "hap",
+          "rootType": "root",
+          "meaning": "chance; fortune",
+          "origin": "Old Norse"
+        },
+        {
+          "morpheme": "-y",
+          "rootType": "adjective-forming suffix",
+          "meaning": "characterized by",
+          "origin": "Old English"
+        }
+      ],
+      "relations": [
+        {
+          "sense": "not happy",
+          "partOfSpeech": "adjective",
+          "synonyms": ["sad", "miserable", "dissatisfied"],
+          "antonyms": ["happy", "pleased"],
+          "derived": ["unhappily", "unhappiness"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "He was unhappy with the final decision.",
+          "zh": "他对最终决定感到不满。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 4055,
+        "contemporary": 3500,
+        "collins": 3,
+        "oxford3000": false,
+        "examTags": ["gk", "cet4"]
+      },
+      "zhTerms": ["不快乐", "不幸福", "不满意"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "bank",
+      "lemma": "bank",
+      "phonetic": "bæŋk",
+      "translation": "n. 银行；河岸；堤岸\nv. 把钱存入银行",
+      "meanings": [
+        {
+          "partOfSpeech": "noun",
+          "definitionEn": "A financial institution that accepts deposits and provides services.",
+          "definitionZh": "接受存款并提供金融服务的机构；银行。"
+        },
+        {
+          "partOfSpeech": "noun",
+          "definitionEn": "The land alongside or sloping down to a river.",
+          "definitionZh": "河流旁边或向河流倾斜的陆地；河岸。"
+        }
+      ],
+      "forms": [
+        {"label": "复数", "value": "banks"},
+        {"label": "过去式", "value": "banked"},
+        {"label": "现在分词", "value": "banking"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "financial institution",
+          "partOfSpeech": "noun",
+          "synonyms": ["lender"],
+          "antonyms": [],
+          "derived": ["banker", "banking"]
+        },
+        {
+          "sense": "land beside a river",
+          "partOfSpeech": "noun",
+          "synonyms": ["shore", "riverside"],
+          "antonyms": [],
+          "derived": []
+        }
+      ],
+      "examples": [
+        {
+          "en": "I need to go to the bank before it closes.",
+          "zh": "我得在银行关门前去一趟。",
+          "sourceId": "project-curated"
+        },
+        {
+          "en": "We sat on the river bank and watched the boats.",
+          "zh": "我们坐在河岸上看船。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 590,
+        "contemporary": 430,
+        "collins": 5,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["银行", "河岸", "堤岸", "存款"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "apple",
+      "lemma": "apple",
+      "phonetic": "ˈæpəl",
+      "translation": "n. 苹果；苹果树",
+      "meanings": [
+        {
+          "partOfSpeech": "noun",
+          "definitionEn": "A round fruit with red, green, or yellow skin.",
+          "definitionZh": "一种果皮为红色、绿色或黄色的圆形水果。"
+        }
+      ],
+      "forms": [
+        {"label": "复数", "value": "apples"}
+      ],
+      "roots": [],
+      "relations": [
+        {
+          "sense": "fruit",
+          "partOfSpeech": "noun",
+          "synonyms": [],
+          "antonyms": [],
+          "derived": []
+        }
+      ],
+      "examples": [
+        {
+          "en": "Would you like an apple with your lunch?",
+          "zh": "午饭时你想吃个苹果吗？",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 2935,
+        "contemporary": 2200,
+        "collins": 4,
+        "oxford3000": true,
+        "examTags": ["zk", "gk", "cet4"]
+      },
+      "zhTerms": ["苹果", "苹果树"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "translate",
+      "lemma": "translate",
+      "phonetic": "trænzˈleɪt",
+      "translation": "v. 翻译；转换；转化",
+      "meanings": [
+        {
+          "partOfSpeech": "verb",
+          "definitionEn": "Express the meaning of words in another language.",
+          "definitionZh": "用另一种语言表达文字的含义；翻译。"
+        }
+      ],
+      "forms": [
+        {"label": "过去式", "value": "translated"},
+        {"label": "过去分词", "value": "translated"},
+        {"label": "现在分词", "value": "translating"},
+        {"label": "第三人称单数", "value": "translates"}
+      ],
+      "roots": [
+        {
+          "morpheme": "trans-",
+          "rootType": "prefix",
+          "meaning": "across; beyond",
+          "origin": "Latin"
+        },
+        {
+          "morpheme": "lat",
+          "rootType": "root",
+          "meaning": "carry; bring",
+          "origin": "Latin"
+        }
+      ],
+      "relations": [
+        {
+          "sense": "express in another language",
+          "partOfSpeech": "verb",
+          "synonyms": ["interpret", "render"],
+          "antonyms": [],
+          "derived": ["translation", "translator"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "Could you translate this message into Chinese?",
+          "zh": "你能把这条消息翻译成中文吗？",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 4580,
+        "contemporary": 3300,
+        "collins": 4,
+        "oxford3000": true,
+        "examTags": ["gk", "cet4", "cet6"]
+      },
+      "zhTerms": ["翻译", "转换", "转化"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    },
+    {
+      "word": "translator",
+      "lemma": "translator",
+      "phonetic": "trænzˈleɪtə",
+      "translation": "n. 翻译者；译员；翻译器",
+      "meanings": [
+        {
+          "partOfSpeech": "noun",
+          "definitionEn": "A person or program that translates from one language into another.",
+          "definitionZh": "在不同语言之间进行翻译的人或程序。"
+        }
+      ],
+      "forms": [
+        {"label": "复数", "value": "translators"}
+      ],
+      "roots": [
+        {
+          "morpheme": "trans-",
+          "rootType": "prefix",
+          "meaning": "across; beyond",
+          "origin": "Latin"
+        },
+        {
+          "morpheme": "-or",
+          "rootType": "agent-forming suffix",
+          "meaning": "a person or thing that performs an action",
+          "origin": "Latin"
+        }
+      ],
+      "relations": [
+        {
+          "sense": "one who translates",
+          "partOfSpeech": "noun",
+          "synonyms": ["interpreter"],
+          "antonyms": [],
+          "derived": ["translate", "translation"]
+        }
+      ],
+      "examples": [
+        {
+          "en": "The translator checked every sentence carefully.",
+          "zh": "译员仔细检查了每一个句子。",
+          "sourceId": "project-curated"
+        }
+      ],
+      "frequency": {
+        "bnc": 11200,
+        "contemporary": 7100,
+        "collins": 3,
+        "oxford3000": false,
+        "examTags": ["cet6"]
+      },
+      "zhTerms": ["翻译者", "译员", "翻译器"],
+      "sourceIds": ["ecdict", "oewn", "project-curated"]
+    }
+  ]
+}
+

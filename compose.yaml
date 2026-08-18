@@ -1,0 +1,28 @@
+services:
+  translator:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data/runtime:/app/data
+    restart: unless-stopped
+
+  data-init:
+    build: .
+    profiles: ["tools"]
+    command:
+      - python
+      - /app/scripts/init_data.py
+      - --mode
+      - full
+      - --output
+      - /app/data/dictionary.sqlite3
+      - --downloads
+      - /app/downloads
+    volumes:
+      - ./data/runtime:/app/data
+      - ./data/downloads:/app/downloads
+

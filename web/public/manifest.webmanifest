@@ -1,0 +1,34 @@
+{
+  "id": "/?widget=1",
+  "name": "辞镜翻译小组件",
+  "short_name": "辞镜翻译",
+  "description": "只保留中英互译功能的辞镜桌面小组件。",
+  "lang": "zh-CN",
+  "start_url": "/?widget=1",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#e8eee9",
+  "theme_color": "#103f3d",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/widget-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/widget-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/widget-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
