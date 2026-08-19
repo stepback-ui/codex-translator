@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchWord, translateText } from "./api";
+import { fetchHealth, fetchWord, translateText } from "./api";
 
 describe("API client resilience", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 
   it("sends a JSON translation request", async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ translatedText: "你好" }), { status: 200 }));
@@ -23,7 +26,10 @@ describe("API client resilience", () => {
 
     await fetchWord("rock/roll?");
 
-    expect(fetchMock).toHaveBeenCalledWith("/api/v1/words/rock%2Froll%3F", undefined);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/v1/words/rock%2Froll%3F",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
   });
 
   it("maps network failures to a friendly API error", async () => {
@@ -52,7 +58,24 @@ describe("API client resilience", () => {
     await expect(fetchWord("hello")).rejects.toMatchObject({
       code: "request_failed",
       status: 502,
-      message: "请求失败（HTTP 502）。",
+      message: "应用服务暂时不可用（HTTP 502），请确认后端已经启动。",
     });
+  });
+
+  it("times out a health check when the proxy never responds", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", vi.fn((_url: RequestInfo | URL, init?: RequestInit) => (
+      new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+      })
+    )));
+
+    const assertion = expect(fetchHealth()).rejects.toMatchObject({
+      code: "network_timeout",
+      status: 0,
+      message: "服务连接超时，请确认后端已经启动。",
+    });
+    await vi.advanceTimersByTimeAsync(5_000);
+    await assertion;
   });
 });

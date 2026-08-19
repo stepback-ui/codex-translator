@@ -22,6 +22,8 @@ class TranslationProvider(Protocol):
 
     async def translate(self, text: str, source: str, target: str) -> ProviderResult: ...
 
+    async def is_ready(self) -> bool: ...
+
 
 class TranslationFailure(Exception):
     def __init__(self, code: str, message: str, status_code: int = 502):
@@ -34,6 +36,9 @@ class TranslationFailure(Exception):
 class DisabledProvider:
     name = "unconfigured"
     configured = False
+
+    async def is_ready(self) -> bool:
+        return False
 
     async def translate(self, text: str, source: str, target: str) -> ProviderResult:
         raise TranslationFailure(
@@ -58,6 +63,30 @@ class LibreTranslateProvider:
         self.api_key = api_key
         self.timeout_seconds = timeout_seconds
         self.transport = transport
+        self.trust_env = not self.endpoint.startswith(
+            ("http://127.0.0.1", "http://localhost")
+        )
+
+    async def is_ready(self) -> bool:
+        try:
+            async with httpx.AsyncClient(
+                timeout=min(self.timeout_seconds, 2.0),
+                transport=self.transport,
+                trust_env=self.trust_env,
+            ) as client:
+                response = await client.get(f"{self.endpoint}/languages")
+                response.raise_for_status()
+                languages = response.json()
+        except (httpx.HTTPError, ValueError):
+            return False
+        if not isinstance(languages, list):
+            return False
+        codes = {
+            item.get("code")
+            for item in languages
+            if isinstance(item, dict) and isinstance(item.get("code"), str)
+        }
+        return "en" in codes and bool({"zh", "zh-Hans"} & codes)
 
     async def translate(self, text: str, source: str, target: str) -> ProviderResult:
         payload: dict[str, str] = {
@@ -70,7 +99,9 @@ class LibreTranslateProvider:
             payload["api_key"] = self.api_key
         try:
             async with httpx.AsyncClient(
-                timeout=self.timeout_seconds, transport=self.transport
+                timeout=self.timeout_seconds,
+                transport=self.transport,
+                trust_env=self.trust_env,
             ) as client:
                 response = await client.post(f"{self.endpoint}/translate", json=payload)
                 response.raise_for_status()
@@ -150,6 +181,11 @@ class MyMemoryProvider:
         self.email = email
         self.timeout_seconds = timeout_seconds
         self.transport = transport
+
+    async def is_ready(self) -> bool:
+        # MyMemory does not expose a lightweight health endpoint. Configuration is
+        # considered ready and request failures are still surfaced by translate().
+        return True
 
     async def translate(self, text: str, source: str, target: str) -> ProviderResult:
         detected = _detected_source(text) if source == "auto" else source

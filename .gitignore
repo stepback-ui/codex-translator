@@ -18,6 +18,8 @@ playwright-report/
 data/runtime/
 data/downloads/
 data/libretranslate/
+data/logs/
+data/shortcut-backup/
 data/wn/
 *.sqlite3
 *.sqlite3-shm

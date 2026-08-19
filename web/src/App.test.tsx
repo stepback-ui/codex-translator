@@ -12,6 +12,7 @@ describe("App", () => {
         return new Response(JSON.stringify({
           status: "ok",
           dictionaryReady: true,
+          translationConfigured: false,
           translationReady: false,
           provider: "unconfigured",
         }), { status: 200 });
@@ -107,12 +108,58 @@ describe("App", () => {
     expect(screen.queryByRole("button", { name: "安装桌面翻译小组件" })).not.toBeInTheDocument();
   });
 
+  it("shows an unavailable state instead of checking forever when health fails", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (request: RequestInfo | URL) => {
+      if (String(request).includes("/health")) throw new TypeError("offline");
+      return new Response("[]");
+    }));
+    render(<App />);
+
+    expect(await screen.findByText("无法连接应用服务 · 将自动重试")).toBeInTheDocument();
+    expect(screen.queryByText("服务状态检测中")).not.toBeInTheDocument();
+  });
+
+  it("shows a configured provider as starting until it is reachable", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (request: RequestInfo | URL) => {
+      if (String(request).includes("/health")) return new Response(JSON.stringify({
+        status: "degraded",
+        dictionaryReady: true,
+        translationConfigured: true,
+        translationReady: false,
+        provider: "libretranslate",
+      }));
+      return new Response(JSON.stringify({ activeClients: 1, everConnected: true }));
+    }));
+    render(<App />);
+
+    expect(await screen.findByText("翻译服务正在启动或暂不可用")).toBeInTheDocument();
+  });
+
+  it("registers and releases a distinct runtime client", async () => {
+    const fetchMock = vi.mocked(fetch);
+    render(<App />);
+
+    await waitFor(() => expect(
+      fetchMock.mock.calls.some(([url]) => String(url).includes("/runtime/heartbeat")),
+    ).toBe(true));
+    window.dispatchEvent(new Event("pagehide"));
+    await waitFor(() => expect(
+      fetchMock.mock.calls.some(([url]) => String(url).includes("/runtime/release")),
+    ).toBe(true));
+
+    const heartbeatCall = fetchMock.mock.calls.find(([url]) => String(url).includes("/runtime/heartbeat"));
+    const releaseCall = fetchMock.mock.calls.find(([url]) => String(url).includes("/runtime/release"));
+    expect(JSON.parse(String(heartbeatCall?.[1]?.body)).clientId).toBe(
+      JSON.parse(String(releaseCall?.[1]?.body)).clientId,
+    );
+  });
+
   it("prevents duplicate requests and ignores an obsolete in-flight result", async () => {
     let resolveTranslation!: (response: Response) => void;
     const pending = new Promise<Response>((resolve) => { resolveTranslation = resolve; });
     const fetchMock = vi.fn(async (request: RequestInfo | URL) => {
       const url = String(request);
-      if (url.includes("/health")) return new Response(JSON.stringify({ status: "ok", dictionaryReady: true, translationReady: true, provider: "stub" }));
+      if (url.includes("/health")) return new Response(JSON.stringify({ status: "ok", dictionaryReady: true, translationConfigured: true, translationReady: true, provider: "stub" }));
       if (url.includes("/suggestions")) return new Response("[]");
       if (url.includes("/translate")) return pending;
       return new Response("{}", { status: 404 });
@@ -144,7 +191,7 @@ describe("App", () => {
   it("keeps a successful translation when dictionary enrichment fails", async () => {
     vi.stubGlobal("fetch", vi.fn(async (request: RequestInfo | URL) => {
       const url = String(request);
-      if (url.includes("/health")) return new Response(JSON.stringify({ status: "ok", dictionaryReady: true, translationReady: true, provider: "stub" }));
+      if (url.includes("/health")) return new Response(JSON.stringify({ status: "ok", dictionaryReady: true, translationConfigured: true, translationReady: true, provider: "stub" }));
       if (url.includes("/suggestions")) return new Response("[]");
       if (url.includes("/translate")) return new Response(JSON.stringify({
         translatedText: "bank",

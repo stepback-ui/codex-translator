@@ -1,0 +1,2 @@
+libretranslate==1.9.6
+chardet>=5,<6

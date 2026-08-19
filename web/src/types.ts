@@ -85,8 +85,14 @@ export interface Suggestion {
 export interface HealthResult {
   status: "ok" | "degraded";
   dictionaryReady: boolean;
+  translationConfigured: boolean;
   translationReady: boolean;
   provider: string;
+}
+
+export interface RuntimeActivity {
+  activeClients: number;
+  everConnected: boolean;
 }
 
 export interface ApiErrorPayload {
@@ -96,4 +102,3 @@ export interface ApiErrorPayload {
     details?: unknown;
   };
 }
-

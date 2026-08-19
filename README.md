@@ -73,16 +73,36 @@ pnpm --dir web dev
 
 若当前浏览器暂时没有提供安装事件，按钮会打开 `/?widget=1` 独立小窗作为预览，并提示从浏览器菜单选择“安装应用”。本地 `localhost` 可直接测试；部署到其他设备时需要使用 HTTPS，翻译后端也必须保持可访问。
 
+### Windows 按需启动（推荐日常使用）
+
+按需模式不会创建开机启动项、计划任务或 Windows 服务。点击入口时才在后台加载 FastAPI、词典和 LibreTranslate，关闭最后一个网页或小组件后会自动释放进程与模型内存。
+
+首次配置时运行：
+
+```powershell
+.\scripts\install_on_demand.ps1
+```
+
+脚本会构建生产页面，并在桌面和开始菜单创建“辞镜翻译网页”与“辞镜翻译小组件”两个入口。同名旧快捷方式和 Chrome PWA 入口会先备份。以后重启电脑后直接点击任一入口即可；启动页会显示本地服务和中英模型的载入进度。
+
+如需移除按需入口并恢复旧快捷方式：
+
+```powershell
+.\scripts\uninstall_on_demand.ps1
+```
+
+直接在浏览器输入 `localhost` 无法唤醒已停止的本地服务，日常使用请从受管快捷方式进入。
+
 ## 配置翻译服务
 
 复制 `.env.example` 为 `.env`。推荐在本机运行 LibreTranslate：没有第三方每日额度，翻译文本也不会离开本机。Windows 没有 Docker 时，可进行一次性安装：
 
 ```powershell
 python -m venv .venv-libretranslate
-.\.venv-libretranslate\Scripts\python.exe -m pip install libretranslate==1.9.6
+.\.venv-libretranslate\Scripts\python.exe -m pip install -r server\requirements-libretranslate.txt
 ```
 
-以后每次启动电脑后，先在独立终端启动本地翻译服务：
+按需快捷方式会自动启动该服务；仅在调试或不使用按需管理器时，才需要在独立终端手动启动：
 
 ```powershell
 .\scripts\start_libretranslate.ps1
