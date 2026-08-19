@@ -120,8 +120,18 @@ class Suggestion(ApiModel):
 class HealthResult(ApiModel):
     status: Literal["ok", "degraded"]
     dictionary_ready: bool
+    translation_configured: bool
     translation_ready: bool
     provider: str
+
+
+class RuntimeClientRequest(ApiModel):
+    client_id: str = Field(min_length=8, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+class RuntimeActivity(ApiModel):
+    active_clients: int
+    ever_connected: bool
 
 
 class ErrorBody(ApiModel):
@@ -132,4 +142,3 @@ class ErrorBody(ApiModel):
 
 class ErrorResponse(ApiModel):
     error: ErrorBody
-

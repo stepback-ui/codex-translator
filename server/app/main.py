@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import asyncio
+import os
 import re
+import secrets
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, Header, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -16,12 +20,15 @@ from .models import (
     ErrorBody,
     ErrorResponse,
     HealthResult,
+    RuntimeActivity,
+    RuntimeClientRequest,
     Suggestion,
     TranslateRequest,
     TranslateResult,
     WordDetail,
 )
 from .repository import DictionaryRepository, normalize_english_term
+from .runtime import ClientActivityRegistry
 from .translator import TranslationFailure, TranslationProvider, create_provider
 
 
@@ -43,6 +50,10 @@ def create_app(
     settings = settings or Settings.from_env()
     repository = DictionaryRepository(settings.db_path, settings.fixture_path)
     provider = provider or create_provider(settings)
+    activity = ClientActivityRegistry()
+    readiness_lock = asyncio.Lock()
+    readiness_checked_at = 0.0
+    readiness_value = False
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -58,6 +69,7 @@ def create_app(
     )
     app.state.repository = repository
     app.state.provider = provider
+    app.state.activity = activity
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -145,13 +157,48 @@ def create_app(
 
     @app.get("/api/v1/health", response_model=HealthResult)
     async def health() -> HealthResult:
+        nonlocal readiness_checked_at, readiness_value
         dictionary_ready = repository.is_ready()
+        if provider.configured and time.monotonic() - readiness_checked_at >= 3.0:
+            async with readiness_lock:
+                if time.monotonic() - readiness_checked_at >= 3.0:
+                    readiness = getattr(provider, "is_ready", None)
+                    readiness_value = await readiness() if callable(readiness) else True
+                    readiness_checked_at = time.monotonic()
+        translation_ready = provider.configured and readiness_value
         return HealthResult(
             status="ok" if dictionary_ready else "degraded",
             dictionary_ready=dictionary_ready,
-            translation_ready=provider.configured,
+            translation_configured=provider.configured,
+            translation_ready=translation_ready,
             provider=provider.name,
         )
+
+    def runtime_activity() -> RuntimeActivity:
+        active_clients, ever_connected = activity.snapshot()
+        return RuntimeActivity(
+            active_clients=active_clients,
+            ever_connected=ever_connected,
+        )
+
+    @app.post("/api/v1/runtime/heartbeat", response_model=RuntimeActivity)
+    async def runtime_heartbeat(payload: RuntimeClientRequest) -> RuntimeActivity:
+        activity.heartbeat(payload.client_id)
+        return runtime_activity()
+
+    @app.post("/api/v1/runtime/release", response_model=RuntimeActivity)
+    async def runtime_release(payload: RuntimeClientRequest) -> RuntimeActivity:
+        activity.release(payload.client_id)
+        return runtime_activity()
+
+    @app.get("/api/v1/runtime/activity", response_model=RuntimeActivity, include_in_schema=False)
+    async def get_runtime_activity(
+        x_runtime_token: str | None = Header(default=None),
+    ) -> RuntimeActivity:
+        expected = os.getenv("RUNTIME_CONTROL_TOKEN")
+        if expected and (not x_runtime_token or not secrets.compare_digest(expected, x_runtime_token)):
+            raise ApiError("runtime_forbidden", "运行状态访问被拒绝。", 403)
+        return runtime_activity()
 
     static_dir = settings.static_dir
     if static_dir and static_dir.exists():

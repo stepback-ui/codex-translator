@@ -28,6 +28,31 @@ async def test_libretranslate_adapter_maps_payload_and_response() -> None:
 
 
 @pytest.mark.asyncio
+async def test_libretranslate_readiness_requires_both_languages() -> None:
+    async def ready_handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/languages"
+        return httpx.Response(200, json=[{"code": "en"}, {"code": "zh-Hans"}])
+
+    ready = LibreTranslateProvider(
+        "https://translator.example",
+        None,
+        1,
+        transport=httpx.MockTransport(ready_handler),
+    )
+    assert await ready.is_ready() is True
+
+    missing = LibreTranslateProvider(
+        "https://translator.example",
+        None,
+        1,
+        transport=httpx.MockTransport(
+            lambda _: httpx.Response(200, json=[{"code": "en"}])
+        ),
+    )
+    assert await missing.is_ready() is False
+
+
+@pytest.mark.asyncio
 async def test_libretranslate_adapter_reports_timeout() -> None:
     async def handler(request: httpx.Request) -> httpx.Response:
         raise httpx.ReadTimeout("slow", request=request)

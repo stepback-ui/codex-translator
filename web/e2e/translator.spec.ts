@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/v1/health", (route) => route.fulfill({
-    json: { status: "ok", dictionaryReady: true, translationReady: true, provider: "stub" },
+    json: { status: "ok", dictionaryReady: true, translationConfigured: true, translationReady: true, provider: "stub" },
+  }));
+  await page.route("**/api/v1/runtime/**", (route) => route.fulfill({
+    json: { activeClients: 1, everConnected: true },
   }));
   await page.route("**/api/v1/suggestions?**", (route) => route.fulfill({ json: [] }));
   await page.route("**/api/v1/translate", (route) => route.fulfill({

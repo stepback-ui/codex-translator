@@ -37,6 +37,7 @@ def test_health_and_dictionary_detail(settings) -> None:
         assert health.json() == {
             "status": "ok",
             "dictionaryReady": True,
+            "translationConfigured": True,
             "translationReady": True,
             "provider": "stub",
         }
@@ -138,3 +139,27 @@ def test_missing_word_is_structured_404(settings) -> None:
                 "details": None,
             }
         }
+
+
+def test_runtime_clients_are_registered_released_and_protected(settings, monkeypatch) -> None:
+    monkeypatch.setenv("RUNTIME_CONTROL_TOKEN", "test-control-token")
+    with TestClient(create_app(settings, StubProvider())) as client:
+        heartbeat = client.post(
+            "/api/v1/runtime/heartbeat",
+            json={"clientId": "browser-client_123"},
+        )
+        assert heartbeat.status_code == 200
+        assert heartbeat.json() == {"activeClients": 1, "everConnected": True}
+
+        assert client.get("/api/v1/runtime/activity").status_code == 403
+        activity = client.get(
+            "/api/v1/runtime/activity",
+            headers={"X-Runtime-Token": "test-control-token"},
+        )
+        assert activity.json() == {"activeClients": 1, "everConnected": True}
+
+        released = client.post(
+            "/api/v1/runtime/release",
+            json={"clientId": "browser-client_123"},
+        )
+        assert released.json() == {"activeClients": 0, "everConnected": True}

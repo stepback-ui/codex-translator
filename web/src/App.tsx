@@ -4,6 +4,8 @@ import {
   fetchHealth,
   fetchSuggestions,
   fetchWord,
+  heartbeatRuntime,
+  releaseRuntime,
   translateText,
 } from "./api";
 import {
@@ -233,6 +235,7 @@ export default function App() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [health, setHealth] = useState<HealthResult | null>(null);
+  const [healthState, setHealthState] = useState<"checking" | "connected" | "unavailable">("checking");
   const [error, setError] = useState("");
   const [dictionaryError, setDictionaryError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -247,6 +250,12 @@ export default function App() {
   const loadingRef = useRef(false);
   const translationRequestRef = useRef(0);
   const wordRequestRef = useRef(0);
+  const runtimeClientRef = useRef<string | null>(null);
+  if (!runtimeClientRef.current) {
+    runtimeClientRef.current = typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `client_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  }
 
   const currentInputLanguage = detectedLanguage(input);
   const effectiveSource = source === "auto" ? currentInputLanguage : source;
@@ -259,7 +268,46 @@ export default function App() {
   const wordIsFavorite = favorites.some((item) => item.id === wordFavoriteId);
 
   useEffect(() => {
-    fetchHealth().then(setHealth).catch(() => setHealth(null));
+    const clientId = runtimeClientRef.current!;
+    let released = false;
+    const heartbeat = () => void heartbeatRuntime(clientId).catch(() => undefined);
+    const release = () => {
+      if (released) return;
+      released = true;
+      releaseRuntime(clientId);
+    };
+
+    heartbeat();
+    const heartbeatId = window.setInterval(heartbeat, 5_000);
+    window.addEventListener("pagehide", release);
+    return () => {
+      window.clearInterval(heartbeatId);
+      window.removeEventListener("pagehide", release);
+      release();
+    };
+  }, []);
+
+  useEffect(() => {
+    let disposed = false;
+    const checkHealth = async () => {
+      try {
+        const result = await fetchHealth();
+        if (disposed) return;
+        setHealth(result);
+        setHealthState("connected");
+      } catch {
+        if (disposed) return;
+        setHealth(null);
+        setHealthState("unavailable");
+      }
+    };
+
+    void checkHealth();
+    const retryId = window.setInterval(() => void checkHealth(), 15_000);
+    return () => {
+      disposed = true;
+      window.clearInterval(retryId);
+    };
   }, []);
 
   useEffect(() => {
@@ -587,10 +635,20 @@ export default function App() {
 
   const libraryItems = libraryTab === "history" ? history : favorites;
   const statusText = useMemo(() => {
-    if (!health) return "服务状态检测中";
+    if (healthState === "checking") return "服务状态检测中";
+    if (healthState === "unavailable" || !health) return "无法连接应用服务 · 将自动重试";
     if (!health.dictionaryReady) return "词典数据不可用";
-    return health.translationReady ? `翻译服务 · ${health.provider}` : "词典可用 · 翻译服务未配置";
-  }, [health]);
+    if (!health.translationConfigured) return "词典可用 · 翻译服务未配置";
+    return health.translationReady ? `翻译服务 · ${health.provider}` : "翻译服务正在启动或暂不可用";
+  }, [health, healthState]);
+  const dictionaryStatusClass = healthState === "unavailable"
+    ? "status-dot error"
+    : health?.dictionaryReady ? "status-dot ready" : "status-dot";
+  const translationStatusClass = healthState === "unavailable"
+    ? "status-dot error"
+    : health?.translationReady
+      ? "status-dot ready"
+      : health?.translationConfigured ? "status-dot starting" : "status-dot";
 
   return (
     <div className={`app-shell ${widgetMode ? "widget-mode" : ""}`}>
@@ -601,8 +659,14 @@ export default function App() {
             <span><strong>辞镜</strong><small>翻译小组件</small></span>
           </a>
           <div className="widget-status" title={statusText}>
-            <span className={health?.translationReady ? "status-dot ready" : "status-dot"} />
-            {health ? (health.translationReady ? "服务已连接" : "服务未配置") : "检测中"}
+            <span className={translationStatusClass} />
+            {healthState === "checking"
+              ? "检测中"
+              : healthState === "unavailable"
+                ? "服务不可用"
+                : health?.translationReady
+                  ? "服务已连接"
+                  : health?.translationConfigured ? "服务启动中" : "服务未配置"}
           </div>
         </header>
       ) : (
@@ -613,7 +677,7 @@ export default function App() {
           </a>
           <div className="header-actions">
             <div className="header-status">
-              <span className={health?.dictionaryReady ? "status-dot ready" : "status-dot"} />
+              <span className={dictionaryStatusClass} />
               {statusText}
             </div>
             <button type="button" className="widget-install-button" onClick={() => void handleInstallWidget()} aria-label="安装桌面翻译小组件">

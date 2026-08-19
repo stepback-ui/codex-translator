@@ -92,6 +92,8 @@ a { color: inherit; }
 .widget-install-button .icon { width: 1rem; height: 1rem; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #b5aaa4; box-shadow: 0 0 0 4px rgba(181, 170, 164, .15); }
 .status-dot.ready { background: #45a46f; box-shadow: 0 0 0 4px rgba(69, 164, 111, .13); }
+.status-dot.starting { background: #d39a3a; box-shadow: 0 0 0 4px rgba(211, 154, 58, .14); }
+.status-dot.error { background: #c35b45; box-shadow: 0 0 0 4px rgba(195, 91, 69, .13); }
 
 .install-feedback {
   position: fixed;
